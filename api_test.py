@@ -12,18 +12,21 @@ def get_todo(todo_id):
 
         # 3. return the dictionary
         return response.json()
+    except requests.exceptions.Timeout as error:
+            print(f"Error: The request timed out.")
+            return None
+    except requests.exceptions.ConnectionError as error:
+            print(f"Error: Could not connect to the server. Check your internet connection.")
+            return None
+    except requests.exceptions.HTTPError as error:
+            print(f"Error: the server answered with a bad status code: {error}")
+            return None
     except requests.exceptions.RequestException as error:
         print(f"Error: An unexpected request problem occurred: {error}")
         return None
-    except requests.exceptions.ConnectionError:
-        print("Error: Could not connect to the server. Check your internet connection.")
-        return None
-    except requests.exceptions.Timeout:
-        print("Error: The request timed out.")
-        return None
-    except requests.exceptions.HTTPError as error:
-        print(f"Error: the server answered with a bad status code: {error}")
-        return None
+    
+    
+    
 
 
 def main():
