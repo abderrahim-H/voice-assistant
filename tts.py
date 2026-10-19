@@ -8,7 +8,7 @@ from elevenlabs.core.api_error import ApiError
 
 from config import get_elevenlabs_key
 
-VOICE_ID = "pFZP5JQG7iQjIQuC4Bku"
+VOICE_ID = "JBFqnCBsd6RMkjVDRZzb"
 MODEL_ID = "eleven_flash_v2_5"
 OUTPUT_FORMAT = "mp3_44100_128"
 OUTPUT_FOLDER = Path("audio_output")
