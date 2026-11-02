@@ -24,8 +24,3 @@
 - Input: The generated audio
 - Output: The assistant's response played through my speakers or headphones
 - Could fail: No audio output device is available, audio playback fails, or the audio file is invalid
-
-## Questions
-- Q_A: Which speech-to-text service should I use?
-- Q_B: Which language model should generate the assistant's responses?
-- Q_C: How should I handle errors when one of the steps fails?
