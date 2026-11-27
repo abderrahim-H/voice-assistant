@@ -7,7 +7,7 @@ import sounddevice as sd
 
 SAMPLE_RATE = 16000
 CHANNELS = 1
-RECORD_SECONDS = 5
+RECORD_SECONDS = 1000
 MIN_PEAK = 300
 RECORDINGS_FOLDER = Path("recordings")
 

@@ -37,8 +37,8 @@ def listen_once():
 
 
 def main():
-    print("Voice assistant ready.")
-    print("Press Enter, then speak for 5 seconds. Type 'quit' to stop.")
+    print("RACHEL is ready.")
+    print("Press Enter, then speak. Type 'quit' to stop.")
     previous_id = None
 
     while True:
