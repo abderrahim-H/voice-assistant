@@ -12,7 +12,7 @@ VOICE_ID = "pFZP5JQG7iQjIQuC4Bku"
 MODEL_ID = "eleven_flash_v2_5"
 OUTPUT_FORMAT = "mp3_44100_128"
 OUTPUT_FOLDER = Path("audio_output")
-MAX_CHARACTERS = 200
+MAX_CHARACTERS = 1000
 
 
 def clean_text(text):
