@@ -5,7 +5,7 @@ from stt import transcribe_file
 from tts import MAX_CHARACTERS
 
 KEEP_RECORDINGS = False
-EXIT_WORDS = {"quit", "exit", "goodbye"}
+EXIT_WORDS = {"exit", "goodbye", "see you later"}
 
 
 def shorten_reply(text):
@@ -50,8 +50,12 @@ def main():
         if user_text is None:
             continue
         print(f"You said: {user_text}")
+        bye = any(
+            phrase in user_text.lower().strip(" .!?,")
+            for phrase in ["goodbye", "exit", "see you later"])
+        
 
-        if user_text.lower().strip(" .!?,") in EXIT_WORDS:
+        if bye:
             print("Goodbye.")
             break
 

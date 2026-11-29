@@ -7,27 +7,41 @@ import sounddevice as sd
 
 SAMPLE_RATE = 16000
 CHANNELS = 1
-RECORD_SECONDS = 1000
+
 MIN_PEAK = 300
 RECORDINGS_FOLDER = Path("recordings")
 
 
-def record_audio(seconds=RECORD_SECONDS):
-    frames = int(seconds * SAMPLE_RATE)
-    print(f"Recording for {seconds} seconds. Speak now...")
+def record_audio():
+    recording = []
+
+    def callback(indata, frames, time, status):
+        if status:
+            print(f"Recording status: {status}")
+        recording.append(indata.copy())
+
+    print("Recording started. Speak now...")
+    print("Press Enter again to stop recording.")
+
     try:
-        recording = sd.rec(
-            frames,
+        with sd.InputStream(
             samplerate=SAMPLE_RATE,
             channels=CHANNELS,
             dtype="int16",
-        )
-        sd.wait()
+            callback=callback,
+        ):
+            input()
+
     except sd.PortAudioError as error:
         print(f"Error: could not use the microphone: {error}")
         return None
+
+    if not recording:
+        print("Error: no audio was recorded.")
+        return None
+
     print("Recording finished.")
-    return recording
+    return np.concatenate(recording, axis=0)
 
 
 def loud_enough(recording):

@@ -6,8 +6,9 @@ from config import get_gemini_key
 from tts import fail
 
 GEMINI_MODEL = "gemini-3.8-flash"
+ASSISTANT_NAME = "Rachel"
 ASSISTANT_INSTRUCTIONS = """
-You are Rachel, an intelligent, direct, and helpful AI assistant.
+your name is {ASSISTANT_NAME}, an intelligent, direct, and helpful AI assistant.
 
 Give accurate, clear, and practical answers. Be honest about uncertainty and never invent facts. Adapt your responses to the user's needs.
 
