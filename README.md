@@ -37,11 +37,6 @@ Make sure you have the following API keys:
 - <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank">ElevenLabs API Key</a> (Speech-to-Text and Text-to-Speech access).
 - <a href="https://aistudio.google.com/apikey" target="_blank">Google Gemini API Key</a>.
 
-You also need:
-- A working microphone.
-- Speakers or headphones.
-- An active internet connection.
-
 ## How to install
 
 1. Clone the repository:
