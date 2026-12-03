@@ -1,13 +1,15 @@
-from brain import get_reply
+from streamlit import text
+
+from brain import get_reply , is_goodbye
 from recorder import loud_enough, record_audio, save_wav
 from speaker import speak
 from stt import transcribe_file
 from tts import MAX_CHARACTERS
 
 KEEP_RECORDINGS = False
-EXIT_WORDS = {"exit", "goodbye", "see you later"}
 
 
+    
 def shorten_reply(text):
     if len(text) <= MAX_CHARACTERS:
         return text
@@ -34,6 +36,10 @@ def listen_once():
     if not KEEP_RECORDINGS:
         file_path.unlink(missing_ok=True)
     return text
+def bye():
+    if is_goodbye(text):
+        print("Goodbye.")
+        
 
 
 def main():
@@ -50,14 +56,7 @@ def main():
         if user_text is None:
             continue
         print(f"You said: {user_text}")
-        bye = any(
-            phrase in user_text.lower().strip(" .!?,")
-            for phrase in ["goodbye", "exit", "see you later"])
-        
 
-        if bye:
-            print("Goodbye.")
-            break
 
         reply, previous_id = get_reply(user_text, previous_id)
         if reply is None:

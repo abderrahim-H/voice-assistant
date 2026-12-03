@@ -1,3 +1,6 @@
+from http import client
+from urllib import response
+
 import httpx
 from google import genai
 from google.genai import errors
@@ -73,3 +76,52 @@ def get_reply(user_text, previous_id=None):
         return None, previous_id
 
     return reply.strip(), new_id
+
+
+def is_goodbye(user_text):
+    try:
+        api_key = get_gemini_key()
+    except RuntimeError as error:
+        fail(f"Configuration error: {error}")
+        return False
+
+    prompt = f"""
+        Determine whether the user intends to end the conversation.
+
+        Return ONLY:
+        YES if the user clearly intends to leave or end the conversation.
+        NO otherwise.
+
+        User message: {user_text}
+        """
+
+    client = genai.Client(api_key=api_key)
+
+    request = {
+        "model": GEMINI_MODEL,
+        "input": prompt
+    }
+
+    try:
+        interaction = client.interactions.create(**request)
+
+    except errors.APIError as error:
+        code = getattr(error, "code", None)
+        message = getattr(error, "message", "no message")
+        fail(f"Error {code}: {message}")
+        return False
+
+    except httpx.TimeoutException:
+        fail("Error: the request timed out.")
+        return False
+
+    except httpx.TransportError:
+        fail("Error: could not connect. Check your internet.")
+        return False
+
+    response = getattr(interaction, "output_text", None)
+
+    if not isinstance(response, str):
+        return False
+
+    return response.strip().upper() == "YES"
