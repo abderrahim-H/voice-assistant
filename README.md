@@ -105,4 +105,4 @@ Once started:
 - Rachel will speak the response aloud.
 - You can continue the conversation.
 
-To exit, type `quit` in the terminal or say "good
+To exit, type `quit` in the terminal or say it 
