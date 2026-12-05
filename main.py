@@ -1,3 +1,4 @@
+import sys
 from streamlit import text
 
 from brain import get_reply , is_goodbye
@@ -36,9 +37,7 @@ def listen_once():
     if not KEEP_RECORDINGS:
         file_path.unlink(missing_ok=True)
     return text
-def bye():
-    if is_goodbye(text):
-        print("Goodbye.")
+
         
 
 
@@ -59,12 +58,19 @@ def main():
 
 
         reply, previous_id = get_reply(user_text, previous_id)
+        if is_goodbye(user_text):
+            speak("Goodbye.")
+            print("Goodbye.")
+            break
         if reply is None:
             continue
+        
 
         reply = shorten_reply(reply)
         print(f"Assistant: {reply}")
         speak(reply)
+    
+        
 
 
 if __name__ == "__main__":

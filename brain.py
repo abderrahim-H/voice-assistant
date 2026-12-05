@@ -119,9 +119,11 @@ def is_goodbye(user_text):
         fail("Error: could not connect. Check your internet.")
         return False
 
-    response = getattr(interaction, "output_text", None)
+    response = getattr(interaction , "output_text", None)
 
     if not isinstance(response, str):
         return False
 
     return response.strip().upper() == "YES"
+
+    
